@@ -5,7 +5,7 @@
   "publisher": "歎世界",
   "origin": "https://taanworld.com",
   "catalogueUrl": "https://taanworld.com/content-catalog.json",
-  "pageCount": 37,
+  "pageCount": 38,
   "note": "Canonical public pages from the published sitemap. Read each page for current details and sources.",
   "pages": [
     {
@@ -215,6 +215,13 @@
       "url": "https://taanworld.com/notes/2026-11-hefeng-changfen.html",
       "title": "坪洲和豐腸粉店：兩日實食 ¥38，腸粉比粥更值得點 — 歎世界",
       "description": "深圳寶安坪洲和豐腸粉店兩次實食：星期五晚、星期六早，兩餐共 ¥38。招牌腸粉有鑊氣、粥小份已大碗，另記排隊、免費豆漿和到訪提醒。",
+      "language": "zh-HK",
+      "section": "notes"
+    },
+    {
+      "url": "https://taanworld.com/notes/2026-12-shenzhen-pingzhou-manlongxi-baozi.html",
+      "title": "深圳坪洲手工包子實食｜馒笼喜（坪洲地鐵站店）老面本豬肉包、價格與交通 — 歎世界",
+      "description": "深圳寶安坪洲地鐵站附近的馒笼喜（坪洲地鐵站店）包子實食記錄：老面本豬肉包、現包現蒸的口感、店址交通，以及餐牌價與結賬報價差異。資料只按本次文字和照片，出發前請確認現場價錢與營業情況。",
       "language": "zh-HK",
       "section": "notes"
     },
