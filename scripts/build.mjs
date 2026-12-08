@@ -654,11 +654,11 @@ function breadcrumbTrail(relPath, metas) {
   if (!sec) return null;
 
   const isPillar = parts[1] === "index.html";
-  const trail = [{ name: "首頁", href: "../index.html", abs: "/" }];
+  const trail = [{ name: "首頁", href: "/", abs: "/" }];
   if (isPillar) {
     trail.push({ name: sec.pillar, href: null, abs: `/${dir}/` });
   } else {
-    trail.push({ name: sec.pillar, href: "./index.html", abs: `/${dir}/` });
+    trail.push({ name: sec.pillar, href: `/${dir}/`, abs: `/${dir}/` });
     trail.push({ name: metas["jsonld:headline"] || metas["jsonld:breadcrumbName"] || parts[1].replace(/\.html$/, ""),
                  href: null, abs: `/${relPath}` });
   }
@@ -752,7 +752,13 @@ function checkAuthoredTitle(relPath, currentTitle) {
   }
 }
 
-function renderOg(relPath, metas, title) {
+function ogImageFor(relPath, html) {
+  const m = html && html.match(/<img[^>]+src="(?:\.\.\/|\.\/|\/)?(assets\/photos\/[^"]+?-1200\.webp)"/);
+  if (m && fs.existsSync(path.join(ROOT, m[1]))) return { src: SITE_ORIGIN + "/" + m[1], w: null, h: null };
+  return { src: SITE_ORIGIN + "/assets/og-default.png", w: 1200, h: 630 };
+}
+
+function renderOg(relPath, metas, title, html) {
   const url = SITE_ORIGIN + canonicalPath(relPath);
   const desc = metas["jsonld:description"] || metas["description"] || SITE_TAGLINE;
   const type = relPath === "index.html" ? "website" : "article";
@@ -764,6 +770,11 @@ function renderOg(relPath, metas, title) {
     `<meta property="og:url" content="${esc(url)}">`,
     `<meta property="og:locale" content="zh_HK">`,
   ];
+  const img = ogImageFor(relPath, html);
+  lines.push(`<meta property="og:image" content="${esc(img.src)}">`);
+  if (img.w) lines.push(`<meta property="og:image:width" content="${img.w}">`, `<meta property="og:image:height" content="${img.h}">`);
+  lines.push(`<meta name="twitter:card" content="summary_large_image">`);
+  lines.push(`<link rel="icon" href="/favicon.ico" sizes="any">`);
   return OG_START + "\n" + lines.join("\n") + "\n" + OG_END + "\n";
 }
 
@@ -1200,7 +1211,7 @@ function checkDisplayConsistency(relPath, html) {
   if (!navM) {
     err(`E14 ${relPath}: 搵唔到 site-nav`);
   } else {
-    const re = /<a\b[^>]*href="[^"]*\/([a-z-]+)\/index\.html"[^>]*>([\s\S]*?)<\/a>/gi;
+    const re = /<a\b[^>]*href="[^"]*\/([a-z-]+)\/(?:index\.html)?"[^>]*>([\s\S]*?)<\/a>/gi;
     let m, seen = 0;
     while ((m = re.exec(navM[1]))) {
       const sec = SECTIONS[m[1]];
@@ -1705,8 +1716,12 @@ function resolveInternal(fromRel, href) {
   const clean = raw.split("#")[0].split("?")[0];
   if (!clean) return null;
   const fromDir = path.posix.dirname(fromRel);
-  let target = path.posix.normalize(path.posix.join(fromDir === "." ? "" : fromDir, clean));
+  let target = clean.startsWith("/")
+    ? (clean === "/" ? "" : path.posix.normalize(clean.slice(1)))
+    : path.posix.normalize(path.posix.join(fromDir === "." ? "" : fromDir, clean));
+  if (target === "" || target === ".") target = "";
   if (target.startsWith("../")) return null;
+  if (target === "") return "index.html";
   if (target.endsWith("/")) target += "index.html";
   if (!target.endsWith(".html")) return null;
   return target;
@@ -2303,7 +2318,7 @@ for (const file of htmlFiles) {
   }
 
   {
-    const og = renderOg(relPath, metas, title);
+    const og = renderOg(relPath, metas, title, html);
     if (OG_BLOCK_RE.test(html)) {
       OG_BLOCK_RE.lastIndex = 0;
       html = html.replace(OG_BLOCK_RE, og);
