@@ -753,9 +753,23 @@ function checkAuthoredTitle(relPath, currentTitle) {
 }
 
 function ogImageFor(relPath, html) {
-  const m = html && html.match(/<img[^>]+src="(?:\.\.\/|\.\/|\/)?(assets\/photos\/[^"]+?-1200\.webp)"/);
-  if (m && fs.existsSync(path.join(ROOT, m[1]))) return { src: SITE_ORIGIN + "/" + m[1], w: null, h: null };
-  return { src: SITE_ORIGIN + "/assets/og-default.png", w: 1200, h: 630 };
+  // 第一張文章主圖同時係 OG 同 Article image。直接重用已通過 E20/W15
+  // 檢查嘅 src、width、height 同 alt，避免分享預覽同正文各自維護一套資料。
+  const m = html && html.match(/<img\b[^>]*\bsrc="(?:\.\.\/|\.\/|\/)?(assets\/photos\/[^"]+?-1200\.webp)"[^>]*>/);
+  if (m && fs.existsSync(path.join(ROOT, m[1]))) {
+    const attr = (name) => {
+      const a = m[0].match(new RegExp(`\\b${name}="([^"]*)"`));
+      return a ? a[1] : "";
+    };
+    const w = Number(attr("width")), h = Number(attr("height"));
+    return {
+      src: SITE_ORIGIN + "/" + m[1],
+      w: Number.isInteger(w) && w > 0 ? w : null,
+      h: Number.isInteger(h) && h > 0 ? h : null,
+      alt: attr("alt"),
+    };
+  }
+  return { src: SITE_ORIGIN + "/assets/og-default.png", w: 1200, h: 630, alt: SITE_NAME };
 }
 
 function renderOg(relPath, metas, title, html) {
@@ -773,6 +787,7 @@ function renderOg(relPath, metas, title, html) {
   const img = ogImageFor(relPath, html);
   lines.push(`<meta property="og:image" content="${esc(img.src)}">`);
   if (img.w) lines.push(`<meta property="og:image:width" content="${img.w}">`, `<meta property="og:image:height" content="${img.h}">`);
+  if (img.alt) lines.push(`<meta property="og:image:alt" content="${esc(img.alt)}">`, `<meta name="twitter:image:alt" content="${esc(img.alt)}">`);
   lines.push(`<meta name="twitter:card" content="summary_large_image">`);
   lines.push(`<link rel="icon" href="/favicon.ico" sizes="any">`);
   return OG_START + "\n" + lines.join("\n") + "\n" + OG_END + "\n";
@@ -1053,9 +1068,17 @@ function buildGraph(relPath, html, metas) {
 
   for (const type of types) {
     if (type === "Article") {
+      const img = ogImageFor(relPath, html);
       graph.push({
         "@type": "Article",
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        image: {
+          "@type": "ImageObject",
+          url: img.src,
+          width: img.w || undefined,
+          height: img.h || undefined,
+          caption: img.alt || undefined,
+        },
         headline: metas["jsonld:headline"] || "",
         description: metas["jsonld:description"] || metas["description"] || "",
         inLanguage: SITE_LANG,
