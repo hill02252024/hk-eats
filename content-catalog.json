@@ -5,7 +5,7 @@
   "publisher": "歎世界",
   "origin": "https://taanworld.com",
   "catalogueUrl": "https://taanworld.com/content-catalog.json",
-  "pageCount": 39,
+  "pageCount": 40,
   "note": "Canonical public pages from the published sitemap. Read each page for current details and sources.",
   "pages": [
     {
@@ -215,6 +215,13 @@
       "url": "https://taanworld.com/notes/2026-11-hefeng-changfen.html",
       "title": "坪洲和豐腸粉店：兩日實食 ¥38，腸粉比粥更值得點 — 歎世界",
       "description": "深圳寶安坪洲和豐腸粉店兩次實食：星期五晚、星期六早，兩餐共 ¥38。招牌腸粉有鑊氣、粥小份已大碗，另記排隊、免費豆漿和到訪提醒。",
+      "language": "zh-HK",
+      "section": "notes"
+    },
+    {
+      "url": "https://taanworld.com/notes/2026-12-shenzhen-huaqiangbei-fanlou.html",
+      "title": "深圳繁樓（華強北總店）實食：墨魚仔出色，星期六早訂位 — 歎世界",
+      "description": "深圳華強北繁樓總店星期六實食：墨魚仔爽口入味、蝦餃鮮嫩但皮略厚、豉油王炒粉有鑊氣；附等位送雜糧糕、訂位建議、地址及營業時間來源。",
       "language": "zh-HK",
       "section": "notes"
     },
