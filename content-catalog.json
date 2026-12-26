@@ -5,7 +5,7 @@
   "publisher": "歎世界",
   "origin": "https://taanworld.com",
   "catalogueUrl": "https://taanworld.com/content-catalog.json",
-  "pageCount": 41,
+  "pageCount": 42,
   "note": "Canonical public pages from the published sitemap. Read each page for current details and sources.",
   "pages": [
     {
@@ -215,6 +215,13 @@
       "url": "https://taanworld.com/notes/2026-11-hefeng-changfen.html",
       "title": "坪洲和豐腸粉店：兩日實食 ¥38，腸粉比粥更值得點 — 歎世界",
       "description": "深圳寶安坪洲和豐腸粉店兩次實食：星期五晚、星期六早，兩餐共 ¥38。招牌腸粉有鑊氣、粥小份已大碗，另記排隊、免費豆漿和到訪提醒。",
+      "language": "zh-HK",
+      "section": "notes"
+    },
+    {
+      "url": "https://taanworld.com/notes/2026-12-guangzhou-wentong-bingshi-huachenghui.html",
+      "title": "廣州文通冰室（花城匯南區店）：¥43.9 黯然銷魂飯套餐，香港人實測 — 歎世界",
+      "description": "聖誕節一人到訪廣州珠江新城花城匯：美團 ¥43.9 豪華單人餐（黯然銷魂飯、舊金山西多士、小熊凍檸茶）。香港人角度：味道高分、同香港比性價比高，但 ¥43.9 喺廣州唔算平，回頭率一般。三張圖都係平台截圖，屬二手來源。",
       "language": "zh-HK",
       "section": "notes"
     },
