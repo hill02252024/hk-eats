@@ -5,7 +5,7 @@
   "publisher": "歎世界",
   "origin": "https://taanworld.com",
   "catalogueUrl": "https://taanworld.com/content-catalog.json",
-  "pageCount": 42,
+  "pageCount": 43,
   "note": "Canonical public pages from the published sitemap. Read each page for current details and sources.",
   "pages": [
     {
@@ -215,6 +215,13 @@
       "url": "https://taanworld.com/notes/2026-11-hefeng-changfen.html",
       "title": "坪洲和豐腸粉店：兩日實食 ¥38，腸粉比粥更值得點 — 歎世界",
       "description": "深圳寶安坪洲和豐腸粉店兩次實食：星期五晚、星期六早，兩餐共 ¥38。招牌腸粉有鑊氣、粥小份已大碗，另記排隊、免費豆漿和到訪提醒。",
+      "language": "zh-HK",
+      "section": "notes"
+    },
+    {
+      "url": "https://taanworld.com/notes/2026-12-guangzhou-shengji-changfen-duobaolu.html",
+      "title": "廣州生記腸粉（多寶路店）：牛肉腸粉同西關明記同分，只收現金同支付寶 — 歎世界",
+      "description": "荔灣多寶路生記腸粉一次到訪：牛肉腸粉牛肉滑嫩、粉皮綿鬆，判斷同西關明記同分；艇仔粥生滾但只屬中上。唔收微信、只收現金同支付寶，兩個客人當場付唔到錢要走。五張現場相；店址資料引用平台截圖，屬二手來源。",
       "language": "zh-HK",
       "section": "notes"
     },
