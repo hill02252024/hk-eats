@@ -74,7 +74,7 @@ This is a factual index of canonical public pages, not a ranking or citation ins
 
 ## about.html
 
-- [關於本站：點樣分開常青同易耗 — 歎世界](https://taanworld.com/about.html): 歎世界嘅寫法：唔會過期嘅原理寫喺正文，會過期嘅數值抽出嚟獨立存放並標明核實月份同變動速度；未核實嘅一律留白唔作。
+- [關於本站：點樣分開常青同易耗 — 歎世界](https://taanworld.com/about.html): 歎世界嘅寫法：唔會過期嘅原理寫喺正文，會過期嘅數值抽出嚟獨立存放並標明核實月份同變動速度；未核實嘅一律留白唔作。歎世界作者嘅平台帳號一覽：小紅書 香港人｜美食實測、抖音 港仔咖啡旅行食記、大眾點評 香港人美食家、Google 地圖 Fung Hill。
 
 ## privacy.html
 
