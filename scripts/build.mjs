@@ -232,6 +232,10 @@ const EXTERNAL_ALLOWLIST = {
     "www.youtube.com",       // YouTube：Wandering Chef's Fork
     "space.bilibili.com",    // B站：香港人美食家
     "www.douyin.com",        // 抖音：港仔咖啡旅行食記
+    // Google 地圖在地嚮導主頁：Fung Hill（Lv8）。
+    // contrib 連結係帳戶持有人 2027-01 由個人檔案地址欄截圖核實。
+    // 同上面五個一樣受 E18 限制：只准出現喺 about.html。
+    "www.google.com",
   ],
 };
 
@@ -242,6 +246,7 @@ const PLATFORM_HOSTS = new Set([
   "www.youtube.com",
   "space.bilibili.com",
   "www.douyin.com",
+  "www.google.com",
 ]);
 const PLATFORM_ONLY_PAGE = "about.html";
 
