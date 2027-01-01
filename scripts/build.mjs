@@ -1470,6 +1470,100 @@ function injectAppPromo(relPath, html) {
   return html;
 }
 
+/* ------------------------------------------------------------------ */
+/* E29 footer 社交平台推廣位：一個來源，全站生成                          */
+/* ------------------------------------------------------------------ */
+
+/* 同 apppromo 完全平行嘅第三個 footer 注入器，內容來源 data/social.json。
+ * 性質係作者人設宣傳（社交平台帳號），同 app 產品推廣分開管理。
+ *
+ * 錨點同區塊標記用兩個唔同字串（原因見 apppromo 嗰段註釋）。
+ *
+ * 呢個區塊刻意唔放任何平台網址：站規係帳號連結只准出現喺
+ * about.html 嘅「喺其他平台」一版。footer 呢條只係站內導覽，
+ * 連去 about.html#platforms，等任何一頁都有入口，帳號資料集中管理。 */
+
+const SO_ANCHOR = "<!-- socialpromo -->";
+const SO_ANCHOR_RE = /[ \t]*<!--\s*socialpromo\s*-->\n?/;
+const SO_START = "<!-- build:socialpromo -->";
+const SO_END = "<!-- /build:socialpromo -->";
+const SO_BLOCK_RE = /[ \t]*<!-- build:socialpromo -->[\s\S]*?<!-- \/build:socialpromo -->\n?/g;
+const SOCIAL_PATH = path.join(DATA_DIR, "social.json");
+
+let socialDocCache;
+function readSocial() {
+  if (socialDocCache !== undefined) return socialDocCache;
+  if (!fs.existsSync(SOCIAL_PATH)) {
+    err("E29 搵唔到 data/social.json —— 社交平台推廣位嘅唯一來源");
+    return (socialDocCache = null);
+  }
+  try { socialDocCache = JSON.parse(fs.readFileSync(SOCIAL_PATH, "utf8")); }
+  catch (e) { err(`E29 data/social.json 唔係合法 JSON：${e.message}`); socialDocCache = null; }
+  return socialDocCache;
+}
+
+function renderSocialPromo(relPath) {
+  const doc = readSocial();
+  if (!doc) return null;
+  const promo = doc.promo || {};
+  const text = esc(promo.lead || "");
+  if (!text) { err("E29 data/social.json 冇 promo.lead"); return null; }
+
+  const target = promo.target;
+  if (!target) { err("E29 data/social.json 冇 promo.target"); return null; }
+  /* target 可以帶 #fragment（「about.html#platforms」）。「#」前嗰截係
+   * 頁面路徑，用嚟做 draft 檢查；fragment 原樣append去 href 尾。 */
+  const hashAt = target.indexOf("#");
+  const tPath = hashAt === -1 ? target : target.slice(0, hashAt);
+  const tFrag = hashAt === -1 ? "" : target.slice(hashAt);
+  if (!tPath) { err(`E29 data/social.json promo.target「${target}」得個 fragment，冇頁面路徑`); return null; }
+  if (isDraft(tPath)) {
+    err(`E29 data/social.json 嘅 promo.target「${target}」係 draft 頁 —— footer 唔可以連去 draft`);
+    return null;
+  }
+
+  /* 喺 target 自己嗰版唔好自己連自己（同 apppromo 同一條邏輯），
+   * 淨出文字；其他頁連去 target（帶 fragment）。 */
+  const link = relPath === tPath
+    ? ""
+    : `　<a href="${esc(relHrefTo(relPath, tPath))}${esc(tFrag)}">${esc(promo.linkText || "詳情")}</a>`;
+
+  return SO_START + "\n" + `<p class="social-promo">${text}${link}</p>\n` + SO_END + "\n";
+}
+
+function injectSocialPromo(relPath, html) {
+  const block = renderSocialPromo(relPath);
+  if (!block) return html;
+
+  const hasOpen = html.includes(SO_START);
+  SO_BLOCK_RE.lastIndex = 0;
+  const hasBlock = SO_BLOCK_RE.test(html);
+  SO_BLOCK_RE.lastIndex = 0;
+
+  if (hasBlock) return html.replace(SO_BLOCK_RE, block);
+  if (hasOpen) {
+    err(`E29 ${relPath}: 有 ${SO_START} 但收唔到尾 —— 上次可能寫檔寫到一半，唔會補多一個開頭，人手睇返`);
+    return html;
+  }
+  if (SO_ANCHOR_RE.test(html)) return html.replace(SO_ANCHOR_RE, block);
+
+  err(`E29 ${relPath}: footer 冇 ${SO_ANCHOR} 錨點亦冇 ${SO_START} 區塊 —— 社交平台推廣位注入唔到`);
+  return html;
+}
+
+/* 注入之後先驗：區塊一定要喺 <footer class="site-footer"> 入面（同 E21 邏輯）。 */
+function checkSocialPromoPlacement(relPath, html) {
+  const footM = /<footer class="site-footer"[^>]*>([\s\S]*?)<\/footer>/i.exec(html);
+  if (!footM) return;
+  const at = html.indexOf(SO_START) !== -1 ? html.indexOf(SO_START) : html.indexOf(SO_ANCHOR);
+  if (at === -1) return;
+  const fStart = footM.index;
+  const fEnd = fStart + footM[0].length;
+  if (at < fStart || at > fEnd) {
+    err(`E29 ${relPath}: 社交平台推廣位唔喺 <footer class="site-footer"> 入面（喺第 ${lineOf(html, at)} 行）`);
+  }
+}
+
 /* 注入之後先驗：區塊一定要喺 <footer class="site-footer"> 入面。
  * 擺喺 <main> 尾會同 ad-article-end 連成一串賣嘢位；擺喺 footer 之外
  * 就唔係站務資訊，係第五個內容區。 */
@@ -2389,6 +2483,9 @@ for (const file of htmlFiles) {
   // footer 自家 app 推廣位：由 data/apps.json 生成
   html = injectAppPromo(relPath, html);
 
+  // footer 社交平台推廣位：由 data/social.json 生成
+  html = injectSocialPromo(relPath, html);
+
   const doc = buildGraph(relPath, html, metas);
   let injected = false;
   if (doc) {
@@ -2416,6 +2513,7 @@ for (const { relPath, html } of pages) {
   checkDisplayConsistency(relPath, html);
   checkStoreLinks(relPath, html);
   checkAppPromoPlacement(relPath, html);
+  checkSocialPromoPlacement(relPath, html);
   checkFooterLinksPlacement(relPath, html);
   checkFooterStoreLinks(relPath, html);
 }
