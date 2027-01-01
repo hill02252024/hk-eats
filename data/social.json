@@ -3,7 +3,7 @@
   "_whySeparateFromApps": "同 data/apps.json 分開，因為兩者性質唔同：apps.json 係自家產品推廣（app 清單＋商店連結對照表），呢個係作者社交平台人設宣傳。跟 apppromo / footerlinks 同一條原則：一段要出現喺幾十頁嘅推廣文字，來源得一個，改文案改一處。",
   "_noExternalLinks": "呢個推廣位刻意唔放任何平台網址。站規：平台帳號連結只准出現喺 about.html 嘅「喺其他平台」一版（about.html 自己寫明咗呢條規矩）。footer 呢條係站內導覽，連去 about.html#platforms，等讀者喺任何一頁都搵到入口，但帳號資料集中管理。",
   "promo": {
-    "lead": "作者亦喺小紅書、抖音、大眾點評同 Google 地圖出沒，同步分享實食實測。",
+    "lead": "作者亦喺小紅書、抖音、大眾點評、Google 地圖同 YouTube 出沒，同步分享實食實測。",
     "target": "about.html#platforms",
     "linkText": "平台帳號一覽",
     "_targetRule": "target 必須係站內頁，可以帶 #fragment。「#」前嘅路徑用嚟做 draft 檢查同 self-link 判斷；喺 about.html 自己嗰版會淨出文字。"
